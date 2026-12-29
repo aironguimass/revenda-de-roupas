@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.add('intro-ativo');</script>
+  <noscript><style>html.intro-ativo .logo-topo,html.intro-ativo .topo-direita,html.intro-ativo .filtros-btn,html.intro-ativo .category-dock,html.intro-ativo .paginacao,html.intro-ativo .ver-mais,html.intro-ativo .ticker__stage{opacity:1!important;translate:none!important}html.intro-ativo .app{pointer-events:auto!important}.intro{display:none!important}</style></noscript>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Vitrine — Moda &amp; Estilo</title>
+  <meta name="description" content="Vitrine de moda: looks, peças e novidades selecionadas para você.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cpath d='M20 22l12 24 12-24' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="painel.css">
+</head>
+<body>
+  <div class="intro" id="intro" aria-hidden="true">
+    <video class="intro__video" id="intro-video" src="assets/intro.mp4" poster="assets/intro-poster.webp" muted playsinline preload="auto" tabindex="-1" disablepictureinpicture></video>
+    <script>
+      (function () {
+        var v = document.getElementById('intro-video');
+        if (!v) return;
+        var W = 848, H = 480, R = { x0: 0.06, x1: 0.8, y0: 0.103, y1: 0.92 };
+        var vw = window.innerWidth, vh = window.innerHeight;
+        var cw = (R.x1 - R.x0) * W, ch = (R.y1 - R.y0) * H;
+        var s = Math.max(vw / cw, vh / ch);
+        var visW = vw / (W * s);
+        var visLeft = Math.min(R.x1 - visW, Math.max(R.x0, 0.5 - visW / 2));
+        var visH = vh / (H * s);
+        var visTop = Math.min(R.y1 - visH, Math.max(R.y0, 0.5 - visH / 2));
+        v.style.width = W * s + 'px';
+        v.style.height = H * s + 'px';
+        v.style.left = vw / 2 - (visLeft + visW / 2) * W * s + 'px';
+        v.style.top = vh / 2 - (visTop + visH / 2) * H * s + 'px';
+        v.classList.add('intro__video--pronto');
+      })();
+    </script>
+    <div class="intro__marca" id="intro-marca">
+      <img class="intro__letra intro__letra--g" src="assets/letras/G.webp" alt="" draggable="false" decoding="async">
+      <img class="intro__letra intro__letra--u" src="assets/letras/U.webp" alt="" draggable="false" decoding="async">
+      <img class="intro__letra intro__letra--i" src="assets/letras/I.webp" alt="" draggable="false" decoding="async">
+      <img class="intro__letra intro__letra--m" src="assets/letras/M.webp" alt="" draggable="false" decoding="async">
+      <img class="intro__letra intro__letra--a" src="assets/letras/A.webp" alt="" draggable="false" decoding="async">
+      <img class="intro__letra intro__letra--s" src="assets/letras/S.webp" alt="" draggable="false" decoding="async">
+    </div>
+  </div>
+
+  <main class="app" id="app">
+    <button class="sacola filtros-btn" id="abrir-filtros" type="button" aria-label="Abrir filtros">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>
+      <span class="sacola__rotulo">Filtros</span>
+      <span class="sacola__contador" id="filtros-contador" hidden>0</span>
+    </button>
+
+    <img class="logo-topo" src="assets/logo-guimas.webp" alt="Guimas" width="360" height="96" decoding="async" draggable="false">
+
+    <!-- Dock de Categorias (acima dos cards) -->
+    <nav class="category-dock" aria-label="Categorias de produtos">
+      <button class="dock-btn active" type="button" data-category="todos">Todos</button>
+      <button class="dock-btn" type="button" data-category="tshirts">T-shirts</button>
+      <button class="dock-btn" type="button" data-category="casacos">Casacos</button>
+      <button class="dock-btn" type="button" data-category="moletons">Moletons</button>
+      <button class="dock-btn" type="button" data-category="calcas">Calças</button>
+      <button class="dock-btn" type="button" data-category="tenis">Tênis</button>
+    </nav>
+
+    <section class="ticker" id="ticker" role="region" aria-roledescription="carrossel" aria-label="Vitrine de looks" aria-describedby="ticker-hint" tabindex="0">
+      <div class="ticker__stage" id="stage"></div>
+      <p class="sr-only" id="ticker-hint">Arraste para os lados para explorar. Use as setas esquerda e direita quando focado. Espaço pausa ou retoma o movimento automático. Enter abre os detalhes da peça em foco.</p>
+    </section>
+
+    <div class="topo-direita">
+      <button class="sacola" id="abrir-favoritos" type="button" aria-label="Abrir favoritos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        <span class="sacola__rotulo">Favoritos</span>
+        <span class="sacola__contador" id="favoritos-contador" hidden>0</span>
+      </button>
+
+      <button class="sacola" id="abrir-carrinho" type="button" aria-label="Abrir carrinho">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="sacola__rotulo">Carrinho</span>
+        <span class="sacola__contador" id="carrinho-contador" hidden>0</span>
+      </button>
+    </div>
+
+    <button class="ver-mais" id="ver-mais" type="button" aria-controls="capa">
+      Ver mais
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+
+    <nav class="paginacao" id="paginacao" aria-label="Paginação de produtos"></nav>
+  </main>
+
+  <!-- Capa (principa2): ocupa a tela toda -->
+  <section class="capa" id="capa" aria-label="Capa da coleção">
+    <img class="capa__img" src="assets/capa.webp" alt="Coleção Guimas" decoding="async">
+    <div class="capa__texto">
+      <span class="capa__colecao">Men Collections</span>
+      <span class="capa__limited">LIMITED</span>
+    </div>
+    <div class="capa__sobre">
+      <p>Roupa de rua para quem vive a cidade no ritmo certo. Oversized, gráficos marcantes e cortes que ficam bem em qualquer contexto: com tênis na calçada, em cima da moto ou numa noite fora com os amigos.</p>
+      <p>Trabalhamos com drops curtos. Cada coleção tem poucas peças, algumas estampas exclusivas e modelagens pensadas para o movimento do dia a dia. Nada de excesso: casacos pesados, moletons de corte largo, t-shirts com print na frente e calças cargo que aguentam o uso sem perder a forma.</p>
+      <p>Somos uma comunidade, não só uma loja. A gente cria o que a rua pede, testa, ajusta e lança de novo quando faz sentido. Quando uma peça esgota, ela pode voltar em outra cor ou em outra estampa, mas o modelo original não volta igual.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="rodape">
+    <div class="rodape__colunas">
+      <div class="rodape__coluna">
+        <h3 class="rodape__titulo">Ajuda</h3>
+        <ul>
+          <li><a href="#"><!-- TODO: URL real -->Perguntas frequentes</a></li>
+          <li><a href="#"><!-- TODO: URL real -->Processar devolução</a></li>
+          <li><a href="#"><!-- TODO: URL real -->Serviços de loja</a></li>
+          <li><a href="#"><!-- TODO: URL real -->Cartão oferta</a></li>
+        </ul>
+      </div>
+      <div class="rodape__coluna">
+        <h3 class="rodape__titulo">Empresa</h3>
+        <ul>
+          <li><a href="#"><!-- TODO: URL real -->Quem somos</a></li>
+          <li><a href="#"><!-- TODO: URL real -->Trabalhe connosco</a></li>
+        </ul>
+      </div>
+      <div class="rodape__coluna">
+        <h3 class="rodape__titulo">Redes sociais</h3>
+        <ul>
+          <li><a href="#" aria-label="Instagram"><!-- TODO: URL real -->Instagram</a></li>
+          <li><a href="#" aria-label="TikTok"><!-- TODO: URL real -->TikTok</a></li>
+          <li><a href="#" aria-label="Facebook"><!-- TODO: URL real -->Facebook</a></li>
+          <li><a href="#" aria-label="YouTube"><!-- TODO: URL real -->YouTube</a></li>
+          <li><a href="#" aria-label="Pinterest"><!-- TODO: URL real -->Pinterest</a></li>
+        </ul>
+      </div>
+      <div class="rodape__coluna">
+        <h3 class="rodape__titulo">Legal</h3>
+        <ul>
+          <li><a href="#"><!-- TODO: URL real -->Política de privacidade</a></li>
+          <li><a href="#"><!-- TODO: URL real -->Condições de compra</a></li>
+          <li><a href="#"><!-- TODO: URL real -->Política de cookies</a></li>
+          <li><a href="#"><!-- TODO: URL real -->Garantia legal</a></li>
+          <li><a href="#"><!-- TODO: URL real -->Livro de Reclamações</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rodape__base">
+      <span>© <span id="ano"></span> Guimas</span>
+      <span>Portugal · Português</span>
+    </div>
+  </footer>
+
+  <aside class="painel" id="painel" role="dialog" aria-modal="true" aria-labelledby="nome" aria-hidden="true" inert>
+    <div class="painel__fundo" data-fechar></div>
+    <div class="painel__conteudo">
+      <button class="painel__fechar" type="button" data-fechar aria-label="Fechar detalhes">✕</button>
+      <button class="btn-voltar" id="voltar-favoritos" type="button" aria-label="Voltar aos favoritos" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        <span>Voltar</span>
+      </button>
+      <div class="painel__scroll">
+        <div class="galeria">
+          <button class="galeria__principal" id="foto-btn" type="button" aria-label="Foto da peça">
+            <img id="foto" alt="" draggable="false" decoding="async">
+            <span class="galeria__selo" id="foto-selo" hidden></span>
+          </button>
+          <div class="galeria__miniaturas" id="miniaturas" role="group" aria-label="Fotos da peça"></div>
+        </div>
+        <div class="info">
+          <h2 class="info__nome" id="nome"></h2>
+          <p class="info__preco" id="preco"></p>
+          <div class="info__bloco" id="bloco-cores" hidden>
+            <p class="info__rotulo" id="rotulo-cores">Cor</p>
+            <div class="cores" id="cores" role="radiogroup" aria-labelledby="rotulo-cores"></div>
+          </div>
+          <div class="info__acoes">
+            <button class="btn btn--principal" id="adicionar" type="button">Adicionar ao carrinho</button>
+            <button class="btn btn--fantasma" id="ver-carrinho" type="button" hidden>Ver carrinho</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="painel carrinho" id="carrinho" role="dialog" aria-modal="true" aria-labelledby="carrinho-titulo" aria-hidden="true" inert>
+    <div class="painel__fundo" data-fechar></div>
+    <div class="painel__conteudo">
+      <button class="painel__fechar" type="button" data-fechar aria-label="Fechar carrinho">✕</button>
+      <div class="carrinho__topo">
+        <h2 class="carrinho__titulo" id="carrinho-titulo">Seu carrinho</h2>
+        <p class="carrinho__resumo" id="carrinho-resumo"></p>
+      </div>
+      <div class="painel__scroll">
+        <ul class="carrinho__itens" id="carrinho-itens" aria-label="Itens do carrinho"></ul>
+        <p class="carrinho__vazio" id="carrinho-vazio" hidden>Seu carrinho está vazio. Toque em uma peça da vitrine para começar.</p>
+      </div>
+      <div class="carrinho__rodape" id="carrinho-rodape" hidden>
+        <div class="carrinho__total"><span>Total</span><strong id="carrinho-total">R$ 0,00</strong></div>
+        <button class="btn btn--fantasma" id="carrinho-limpar" type="button">Limpar carrinho</button>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="painel carrinho" id="favoritos" role="dialog" aria-modal="true" aria-labelledby="favoritos-titulo" aria-hidden="true" inert>
+    <div class="painel__fundo" data-fechar></div>
+    <div class="painel__conteudo">
+      <button class="painel__fechar" type="button" data-fechar aria-label="Fechar favoritos">✕</button>
+      <div class="carrinho__topo">
+        <h2 class="carrinho__titulo" id="favoritos-titulo">Seus favoritos</h2>
+        <p class="carrinho__resumo" id="favoritos-resumo"></p>
+      </div>
+      <div class="painel__scroll">
+        <ul class="carrinho__itens" id="favoritos-itens" aria-label="Peças favoritadas"></ul>
+        <p class="carrinho__vazio" id="favoritos-vazio" hidden>Você ainda não favoritou nenhuma peça. Toque no coração de um card para salvar aqui.</p>
+      </div>
+      <div class="carrinho__rodape" id="favoritos-rodape" hidden>
+        <button class="btn btn--fantasma" id="favoritos-limpar" type="button">Limpar favoritos</button>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="painel painel--esquerda filtros-drawer" id="filtros" role="dialog" aria-modal="true" aria-labelledby="filtros-titulo" aria-hidden="true" inert>
+    <div class="painel__fundo" data-fechar></div>
+    <div class="painel__conteudo">
+      <button class="painel__fechar" type="button" data-fechar aria-label="Fechar filtros">✕</button>
+      <div class="carrinho__topo">
+        <h2 class="carrinho__titulo" id="filtros-titulo">Filtros</h2>
+        <p class="carrinho__resumo">Refine as peças da vitrine.</p>
+      </div>
+      <div class="painel__scroll filtros__corpo">
+        <fieldset class="filtros__grupo">
+          <legend class="filtros__legenda">Categoria</legend>
+          <label class="filtros__check"><input type="checkbox" name="filtro-cat" value="tshirts"><span class="filtros__box" aria-hidden="true"></span><span>T-shirts</span></label>
+          <label class="filtros__check"><input type="checkbox" name="filtro-cat" value="casacos"><span class="filtros__box" aria-hidden="true"></span><span>Casacos</span></label>
+          <label class="filtros__check"><input type="checkbox" name="filtro-cat" value="moletons"><span class="filtros__box" aria-hidden="true"></span><span>Moletons</span></label>
+          <label class="filtros__check"><input type="checkbox" name="filtro-cat" value="tenis"><span class="filtros__box" aria-hidden="true"></span><span>Tênis</span></label>
+          <label class="filtros__check"><input type="checkbox" name="filtro-cat" value="calcas"><span class="filtros__box" aria-hidden="true"></span><span>Calças</span></label>
+        </fieldset>
+
+        <div class="filtros__sep" role="separator"></div>
+
+        <div class="filtros__grupo">
+          <div class="filtros__linha">
+            <span class="filtros__legenda" id="filtro-preco-rotulo">Preço</span>
+            <span class="filtros__valor" id="filtro-preco-valor">R$ 0 – R$ 1.300</span>
+          </div>
+          <div class="filtros__slider">
+            <div class="filtros__trilho"></div>
+            <div class="filtros__progresso" id="filtro-progresso"></div>
+            <input type="range" id="filtro-preco-min" min="0" max="1300" step="10" value="0" aria-labelledby="filtro-preco-rotulo" aria-label="Preço mínimo">
+            <input type="range" id="filtro-preco-max" min="0" max="1300" step="10" value="1300" aria-labelledby="filtro-preco-rotulo" aria-label="Preço máximo">
+          </div>
+        </div>
+
+        <div class="filtros__sep" role="separator"></div>
+
+        <label class="filtros__switch">
+          <span class="filtros__switch-texto">
+            <strong>Somente em estoque</strong>
+            <small>Ocultar peças esgotadas</small>
+          </span>
+          <input type="checkbox" id="filtro-estoque">
+          <span class="filtros__trilha" aria-hidden="true"></span>
+        </label>
+      </div>
+      <div class="carrinho__rodape filtros__rodape">
+        <button class="btn btn--fantasma" id="filtros-limpar" type="button">Limpar</button>
+        <button class="btn btn--principal" id="filtros-aplicar" type="button">Ver resultados</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Scroll suave e encaixe entre hero e capa
+    (function () {
+      var capa = document.getElementById('capa');
+      if (!capa) return;
+      var reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var ultimoY = window.scrollY;
+      var dir = 0;
+      var timer = 0;
+      var travado = false;
+      var anim = 0;
+      var cancelar = false;
+
+      function suavizar(t) {
+        return -(Math.cos(Math.PI * t) - 1) / 2;
+      }
+
+      function rolarSuave(alvo) {
+        if (reduzir) {
+          window.scrollTo(0, alvo);
+          travado = false;
+          ultimoY = window.scrollY;
+          return;
+        }
+        cancelAnimationFrame(anim);
+        cancelar = false;
+        var inicio = window.scrollY;
+        var distancia = alvo - inicio;
+        if (Math.abs(distancia) < 1) {
+          travado = false;
+          return;
+        }
+        var duracao = Math.min(3400, Math.max(2200, Math.abs(distancia) * 3.2));
+        var t0 = performance.now();
+        function passo(agora) {
+          if (cancelar) return;
+          var p = Math.min(1, (agora - t0) / duracao);
+          window.scrollTo(0, inicio + distancia * suavizar(p));
+          if (p < 1) {
+            anim = requestAnimationFrame(passo);
+          } else {
+            travado = false;
+            ultimoY = window.scrollY;
+          }
+        }
+        anim = requestAnimationFrame(passo);
+      }
+
+      document.getElementById('ver-mais').addEventListener('click', function () {
+        travado = true;
+        rolarSuave(capa.offsetTop);
+      });
+
+      function interromper() {
+        if (!travado) return;
+        cancelar = true;
+        cancelAnimationFrame(anim);
+        travado = false;
+        ultimoY = window.scrollY;
+      }
+
+      window.addEventListener('wheel', interromper, { passive: true });
+      window.addEventListener('touchstart', interromper, { passive: true });
+      window.addEventListener('keydown', interromper, { passive: true });
+
+      window.addEventListener('scroll', function () {
+        if (travado) return;
+        var y = window.scrollY;
+        if (y !== ultimoY) {
+          dir = y > ultimoY ? 1 : -1;
+          ultimoY = y;
+        }
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          var topoCapa = capa.offsetTop;
+          if (!topoCapa) return;
+          var cur = window.scrollY;
+          var alvo = null;
+          if (dir >= 0 && cur >= topoCapa * 0.97 && cur < topoCapa - 2) {
+            alvo = topoCapa;
+          } else if (dir < 0 && cur > 2 && cur <= topoCapa * 0.03) {
+            alvo = 0;
+          }
+          if (alvo !== null) {
+            travado = true;
+            rolarSuave(alvo);
+          }
+        }, 240);
+      }, { passive: true });
+    })();
+
+    // Ano automático no rodapé
+    document.getElementById('ano').textContent = new Date().getFullYear();
+  </script>
+  <script src="data/produtos.js"></script>
+  <script src="painel.js"></script>
+  <script src="script.js"></script>
+  <script src="intro.js"></script>
+</body>
+</html>
